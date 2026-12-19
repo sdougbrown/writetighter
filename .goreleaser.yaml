@@ -61,3 +61,32 @@ changelog:
 release:
   draft: false
   prerelease: auto
+
+homebrew_casks:
+  - name: writetighter
+    directory: Casks
+    homepage: https://writetighter.douggo.com
+    description: "Lint and revise technical prose"
+    repository:
+      owner: sdougbrown
+      name: homebrew-tap
+      branch: main
+      token: '{{ index .Env "HOMEBREW_TAP_GITHUB_TOKEN" }}'
+    skip_upload: '{{ if not (index .Env "HOMEBREW_TAP_GITHUB_TOKEN") }}true{{ else }}auto{{ end }}'
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/writetighter"]
+          end
+
+nfpms:
+  - id: writetighter
+    package_name: writetighter
+    vendor: sdougbrown
+    homepage: https://writetighter.douggo.com
+    maintainer: Doug Brown <doug@github.douggo.com>
+    description: Lint and revise technical prose
+    formats:
+      - deb
+      - rpm
