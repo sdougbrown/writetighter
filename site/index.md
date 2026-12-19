@@ -42,12 +42,19 @@ features:
 ## Install
 
 ```bash
+# Homebrew (macOS)
+brew install sdougbrown/tap/writetighter
+
+# mise (macOS & Linux)
+mise use -g github:sdougbrown/writetighter
+
+# Install script (macOS & Linux)
 curl -fsSL https://writetighter.douggo.com/install.sh | bash
 ```
 
 Or with Go: `go install github.com/sdougbrown/writetighter/cmd/writetighter@latest`
 
-Binaries for all platforms on [GitHub Releases](https://github.com/sdougbrown/writetighter/releases/latest).
+Binaries, `.deb`, and `.rpm` packages on [GitHub Releases](https://github.com/sdougbrown/writetighter/releases/latest).
 
 ## Try it in <del class="wt-cut">one</del> <ins class="wt-keep">two</ins> line<ins class="wt-keep">s</ins>
 

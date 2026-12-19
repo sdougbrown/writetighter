@@ -47,6 +47,18 @@ Passage-matching profile policy and project glossary definitions provide termino
 
 ## Installation
 
+### Homebrew (macOS)
+
+```sh
+brew install sdougbrown/tap/writetighter
+```
+
+### mise (macOS and Linux)
+
+```sh
+mise use -g github:sdougbrown/writetighter
+```
+
 ### Quick install (curl)
 
 ```sh
@@ -62,6 +74,10 @@ curl -fsSL https://writetighter.douggo.com/install.sh | BINDIR=/usr/local/bin ba
 
 Pre-release versions are marked as pre-releases on GitHub and are excluded
 from the `latest` tag the installer resolves.
+
+### Linux packages (`.deb` / `.rpm`)
+
+Download `.deb` or `.rpm` packages from [GitHub Releases](https://github.com/sdougbrown/writetighter/releases/latest).
 
 ### Go install
 
