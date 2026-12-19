@@ -85,7 +85,7 @@ nfpms:
     package_name: writetighter
     vendor: sdougbrown
     homepage: https://writetighter.douggo.com
-    maintainer: Doug Brown <https://github.com/sdougbrown>
+    maintainer: Doug Brown <doug@github.douggo.com>
     description: Lint and revise technical prose
     formats:
       - deb
