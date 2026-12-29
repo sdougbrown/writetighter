@@ -67,18 +67,34 @@ func runLintWithParams(params LintParams) error {
 	return a.RunLint(params)
 }
 
-// captureStdout captures os.Stdout output into a buffer.
+// captureStdout captures os.Stdout output into a buffer. The drain runs
+// concurrently so writes larger than the OS pipe buffer (4 KiB on Windows)
+// cannot block.
 func captureStdout(t *testing.T, fn func()) *bytes.Buffer {
 	t.Helper()
 	old := os.Stdout
-	r, w, _ := os.Pipe()
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
 	os.Stdout = w
+	buf := &bytes.Buffer{}
+	done := make(chan struct{})
+	go func() {
+		_, _ = io.Copy(buf, r)
+		close(done)
+	}()
+	defer func() {
+		os.Stdout = old
+		_ = w.Close()
+		<-done
+		_ = r.Close()
+	}()
 	fn()
-	w.Close()
 	os.Stdout = old
-	var buf bytes.Buffer
-	buf.ReadFrom(r)
-	return &buf
+	_ = w.Close()
+	<-done
+	return buf
 }
 
 // captureStderr captures os.Stderr output into a buffer. The restore runs in

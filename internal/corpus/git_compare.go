@@ -355,7 +355,7 @@ func FindRepoRoot(path string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("not a Git repository: %w", err)
 	}
-	return strings.TrimSpace(string(out)), nil
+	return filepath.FromSlash(strings.TrimSpace(string(out))), nil
 }
 
 func gitRevParse(repoDir, revision string) (string, error) {
