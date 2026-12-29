@@ -90,3 +90,14 @@ nfpms:
     formats:
       - deb
       - rpm
+
+scoops:
+  - name: writetighter
+    repository:
+      owner: sdougbrown
+      name: scoop-bucket
+      branch: main
+      token: "{{ .Env.SCOOP_BUCKET_GITHUB_TOKEN }}"
+    skip_upload: '{{ if not .Env.SCOOP_BUCKET_GITHUB_TOKEN }}true{{ else }}auto{{ end }}'
+    homepage: https://writetighter.douggo.com
+    description: "Lint and revise technical prose"

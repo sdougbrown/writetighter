@@ -243,23 +243,13 @@ func TestRunPrompt(t *testing.T) {
 		}
 	})
 
-	old := os.Stdout
-	r, w, err := os.Pipe()
-	if err != nil {
-		t.Fatal(err)
-	}
-	os.Stdout = w
-	defer func() { os.Stdout = old }()
-	if got := run([]string{"prompt", "--kind", "code-comment", "--format", "json"}); got != 0 {
-		t.Fatalf("expected exit 0, got %d", got)
-	}
-	_ = w.Close()
-	var out bytes.Buffer
-	if _, err := io.Copy(&out, r); err != nil {
-		t.Fatal(err)
-	}
+	out := captureStdout(t, func() {
+		if got := run([]string{"prompt", "--kind", "code-comment", "--format", "json"}); got != 0 {
+			t.Fatalf("expected exit 0, got %d", got)
+		}
+	})
 	var payload map[string]any
-	if err := json.Unmarshal(out.Bytes(), &payload); err != nil {
+	if err := json.Unmarshal([]byte(out), &payload); err != nil {
 		t.Fatal(err)
 	}
 	if payload["kind"] != "code-comment" {
